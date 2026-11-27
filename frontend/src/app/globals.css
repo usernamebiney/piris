@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #ECEBE6;
+  --paper-card: #F3F2ED;
+  --crimson: #C8261B;
+  --crimson-deep: #B51F15;
+}
+
+html,
+body {
+  background-color: var(--paper);
+  color: var(--crimson);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle archival paper grain */
+.paper-grain {
+  background-image: radial-gradient(rgba(200, 38, 27, 0.045) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.font-display {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

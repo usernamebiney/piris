@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: piris-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: MAX_CONCURRENT_SCANS
+        value: "1"
+      - key: PAGE_TIMEOUT_MS
+        value: "25000"
+      - key: SCAN_TIMEOUT_SEC
+        value: "90"
